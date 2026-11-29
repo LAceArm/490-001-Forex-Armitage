@@ -21,6 +21,8 @@
 		$linkingdir=$argv[2]; //The file that has the new version
 	} 
 
+
+	
 	$command="ls";
 	$todo=$command." ".$linkingdir;
 
@@ -30,15 +32,17 @@
 		echo "SOMETHING WENT WRONG: ".$output;
 		exit;
 	}
-	foreach($output as $file){
-		$todo="ln -s -f ".$linkingdir."/".$file." ".$workingdir."/"$file;
+	foreach ($output as $file){ 
+		$original=$linkingdir."/".$file;
+		$link=$workingdir."/".$file;
+		$todo="ln -s -f $original $link";
 		exec($todo,$output,$canary);
+
 		if($canary !== 0){ 
-			echo "SOMETHING WENT WRONG: ".$output;
+			echo "Something went wrong: ".$output;
 			exit;
 		}
-		echo "Creating Link for $file".PHP_EOL;	
+		echo "Created link between $original and $link".PHP_EOL;
 	}
-
 	
 ?>
