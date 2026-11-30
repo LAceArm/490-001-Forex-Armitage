@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/log_publisher.php';
 function sendToDmz(array $payload): array
 {
     $previousFolder = getcwd(); // Save location
@@ -22,6 +23,13 @@ function sendToDmz(array $payload): array
     if (is_array($reply)) {
             return $reply;
     }
+    $requestType = $payload['type'] ?? 'unknown';
+   
+    error_log('DMZ communication failed for request: ' . $requestType);
 
+   publishLog(
+ 	    'DMZ communication failed for request: ' . $requestType,
+	    'dmz_error'
+	);
     return array('success' => false, 'error' => 'Service unavailable');
 }
