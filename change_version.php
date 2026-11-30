@@ -8,7 +8,7 @@
 
 		$response=$requestor->send_request($request);
 
-		if(!$response["success"){ 
+		if(!$response["success"]){ 
 			return false;
 		}
 		return $response["File Path"];
