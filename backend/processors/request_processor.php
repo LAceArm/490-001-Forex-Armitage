@@ -91,7 +91,10 @@ function requestProcessor($request)
             /* Notifications */
             case "send_email":
                 return sendUserEmail($userId, $session["username"]);
-                
+
+            case "alerts":
+                return alert($userId, $alert);
+
             default:
                 return ["success" => false, "error" => "Unknown request type"];
         }
