@@ -1,14 +1,14 @@
 #!/usr/bin/php 
 <?php
 	require_once __DIR__."/db/lib/rabbitMQLib.inc"; #Not a permanent solution
-	function request_update($directory){
+	function request_update($system){
 		$requestor=new rabbitMQClient("SCPFoundation.ini","Foundation");
 		
-		$request=array("System Name"=>$name);
+		$request=array("System Name"=>$system);
 
 		$response=$requestor->send_request($request);
 
-		if(!$response["success"){ 
+		if(!$response["success"]){ 
 			return false;
 		}
 		return $response["File Path"];
