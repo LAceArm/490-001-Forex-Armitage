@@ -4,9 +4,9 @@
 	 * fille will update a json file to use the new version of the file (1.0, 2.0, 3.0, .etc) as well as the previous version.
 	 * If there is a need to revert, the file will also update the current version to be the previous version. The previous version field 
 	 * will then be updated manually. */
-	require_once __DIR__"/lib/rabbitMQLib.inc";
+	require_once __DIR__."/lib/rabbitMQLib.inc";
 
-	$filedb=file_get_contents(__DIR__."/home/laa55-scp-server/Deploys/Versions.json");
+	$filedb=file_get_contents("/home/laa55-scp-server/Deploys/Versions.json");
 	$filepath="/home/laa55-scp-server/Deploys/";
 	$datestr=date("Y/m/d H:i:s").": ";
 

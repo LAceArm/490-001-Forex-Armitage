@@ -29,7 +29,7 @@
 	exec($todo,$output,$canary);
 
 	if($canary !==0){ 
-		echo "SOMETHING WENT WRONG: ".$output;
+		echo "Command could not be executed";
 		exit;
 	}
 	foreach ($output as $file){ 
