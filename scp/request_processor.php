@@ -10,7 +10,8 @@
 require_once __DIR__."/VersionUpdate.php"
 function scp_requestor($request){
 	if(!isset($request["action"])){
-		//Do nothing
+		echo "No action set".PHP_EOL;
+		exit;
 	}       		
 	$action=$request["action"];
 	switch($action){ 

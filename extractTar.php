@@ -1,4 +1,4 @@
-#!usr/bin/env php
+#!/usr/bin/php
 <?php 
 
 require_once __DIR__."/change_version.php";
