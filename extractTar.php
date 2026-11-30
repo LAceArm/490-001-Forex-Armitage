@@ -1,3 +1,4 @@
+#!/usr/bin/php
 <?php 
 //deballing time
 $tarName;
