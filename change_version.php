@@ -4,7 +4,7 @@
 	function request_update($system){
 		$requestor=new rabbitMQClient("SCPFoundation.ini","Foundation");
 		
-		$request=array("System Name"=>$system);
+		$request=array("System Name"=>$system,"action" => "Get New Update");
 
 		$response=$requestor->send_request($request);
 
@@ -18,7 +18,7 @@
 	function revert_previous($system){ 
 		$requestor=new rabbitMQClient("SCPFoundation.ini","Foundation");
 
-		$request=array("System Name" => $system);
+		$request=array("System Name" => $system,"action"=>"Get Previous Version");
 
 		$response=$requestor->send_request($request);
 
