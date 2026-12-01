@@ -1,5 +1,5 @@
 <?php
-
+require_once __DIR__ . '/logging/log_publisher.php';
 function getCurrentRates()
 {
     $symbols = [
@@ -27,6 +27,9 @@ function getCurrentRates()
 
         if ($response === false) {
             $errors[] = "Failed to fetch $symbol";
+	    
+  	   error_log("failed to fetch $symbol");
+	   publishLog("Failed to fetch $symbol", "api_error");
             continue;
         }
 
@@ -34,6 +37,8 @@ function getCurrentRates()
 
         if (!is_array($data) || !isset($data["rate"])) {
             $errors[] = "Invalid API response for $symbol";
+	   error_log("Invalid API response for $symbol");
+	   publishLog("Invalid API response for $symbol", "api_error");
             continue;
         }
 

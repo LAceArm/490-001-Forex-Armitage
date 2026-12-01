@@ -1,5 +1,5 @@
 <?php
-
+require_once __DIR__ . '/logging/log_publisher.php';
 function getRateHistory()
 {
     $symbols = [
@@ -31,6 +31,10 @@ function getRateHistory()
 
         if ($response === false) {
             $errors[] = "Failed to fetch history for $symbol";
+
+	    error_log("Failed to fetch history for $symbol");
+ 	    publishLog("Failed to fetch history for $symbol", "api_error");
+
             continue;
         }
 
@@ -38,6 +42,10 @@ function getRateHistory()
 
         if (!is_array($data)) {
             $errors[] = "Invalid history response for $symbol";
+
+	   error_log("Invalid history response for $symbol");
+ 	   publishLog("Invalid histroy response for $symbol", "$symbol");
+
             continue;
         }
 
@@ -57,6 +65,10 @@ function getRateHistory()
     }
 
     if (empty($history)) {
+	error_log("Unable to retrieve rate history");
+	publishLog("Unable to retrieve rate histroy", "api_error");
+
+
         return [
             "success" => false,
             "error" => "Unable to retrieve rate history",
