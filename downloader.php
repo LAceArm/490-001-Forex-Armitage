@@ -9,8 +9,7 @@
 	echo PHP_EOL;
 	if($exchange === "Update"){ 
 		echo "Which System is this?".PHP_EOL;
-		echo "Enter 1 for FrontEnd QA, 2 for FrontEnd Production,3 for Backend QA, 
-			4 for Back End Production, 5 for DMZ QA, and 6 for DMZ Produciton\n";
+		echo "Enter:\n1 for FrontEnd QA\n2 for FrontEnd Production\n3 for Backend QA\n4 for Back End Production\n5 for DMZ QA\n6 for DMZ Produciton\n";
 		$sys=(int)readline("Enter the number: ");
 		echo PHP_EOL;
 		switch ($sys){ 
@@ -48,8 +47,7 @@
 	else if ($exchange==="Revert") { 
 
 		echo "Which System is this?".PHP_EOL;
-		echo "Enter 1 for FrontEnd QA, 2 for FrontEnd Production,3 for Backend QA, 
-			4 for Back End Production, 5 for DMZ QA, and 6 for DMZ Produciton\n";
+		echo "Enter:\n1 for FrontEnd QA\n2 for FrontEnd Production\n3 for Backend QA\n4 for Back End Production\n5 for DMZ QA\n6 for DMZ Produciton\n";
 		$sys=(int)readline("Enter the number: ");
 		echo PHP_EOL;
 		switch ($sys){ 
