@@ -28,7 +28,7 @@ function sellCurrency($userId, $currencyId, $amount)
     );
     $stmt->bind_param("ii", $userId, $currencyId);
     $stmt->execute();
-    $row = $stmt->get_result()->fetch_assoc;
+    $row = $stmt->get_result()->fetch_assoc();
 
     // Attempting to sell more of the selected currency 
     // than the user holds
@@ -41,7 +41,7 @@ function sellCurrency($userId, $currencyId, $amount)
         SET amount = amount - ?
         WHERE user_id = ? AND currency_id = ?"
     );
-    $stmt->bind_param("ii", $userId, $currencyId);
+    $stmt->bind_param("dii", $amount, $userId, $currencyId);
     $stmt->execute();
 
     return true;
