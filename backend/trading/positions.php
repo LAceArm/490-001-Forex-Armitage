@@ -30,6 +30,8 @@ function sellCurrency($userId, $currencyId, $amount)
     $stmt->execute();
     $row = $stmt->get_result()->fetch_assoc;
 
+    // Attempting to sell more of the selected currency 
+    // than the user holds
     if (!$row || $row["amount"] < $amount) {
         return false;
     }

@@ -88,12 +88,12 @@ function requestProcessor($request)
                     $request["currency_code"] ?? ""
                 );
 
-            /* Notifications */
+            /* Communications */
+            case "rate_alert":
+                return rate_alert($userId, $alert);
+
             case "send_email":
                 return sendUserEmail($userId, $session["username"]);
-
-            case "alerts":
-                return alert($userId, $alert);
 
             default:
                 return ["success" => false, "error" => "Unknown request type"];

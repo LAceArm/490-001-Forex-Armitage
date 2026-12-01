@@ -15,7 +15,7 @@ function saveTrade($userId, $fromCurrencyId, $toCurrencyId, $fromAmount, $toAmou
     return true;
 }
 
-    // A user's trades, newest first, with currency codes instead of ids
+// A user's trades, newest first, with currency codes instead of ids
 function getTrades($userId)
 {
     global $conn;
