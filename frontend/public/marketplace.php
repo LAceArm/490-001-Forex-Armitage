@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/../broker/session_check.php'; // Loads session check
 require_once __DIR__ . '/../helpers/format.php';
@@ -19,7 +18,7 @@ ksort($currencyRows);
 // Set variables
 $type = $_POST['trade_type'] ?? 'buy';
 $currency = $_POST['currency'] ?? '';
-$amount = $_POST['from_amount'] ?? '';
+$amount = $_POST['amount'] ?? '';
 $rate = $currencyRows[$currency] ?? null;
 $total = null;
 $message = 'Select a currency and enter an amount to preview a trade.';
@@ -141,7 +140,7 @@ foreach ($portfolio['holdings'] as $row) {
 
                         <!--lets users decide how much they want to buy or sell-->
                         <label class="form-label">Amount</label>
-                        <input type="number" name="from_amount" min="0.01" step="any"
+                        <input type="number" name="amount" min="0.01" step="any"
                                class="form-control mb-3" placeholder="Enter currency amount"
                                value="<?= htmlspecialchars((string)$amount) ?>" required>
 
@@ -173,7 +172,7 @@ foreach ($portfolio['holdings'] as $row) {
                     </div>
 
                     <div class="d-flex justify-content-between border-bottom py-2">
-                        <span>Amount</span>
+                        <span><?= $type == 'buy' ? 'You receive' : 'You sell' ?></span>
                         <strong><?= $total !== null ? number_format((float)$amount, 2) : '—' ?></strong>
                     </div>
 
@@ -183,7 +182,7 @@ foreach ($portfolio['holdings'] as $row) {
                     </div>
 
                     <div class="d-flex justify-content-between py-3">
-                        <strong>Estimated Total (USD)</strong>
+                        <strong><?= $type == 'buy' ? 'You pay (USD)' : 'You receive (USD)' ?></strong>
                         <strong class="text-primary">
                             <?= $total !== null ? formatMoney($total) : '—' ?>
                         </strong>
@@ -197,7 +196,7 @@ foreach ($portfolio['holdings'] as $row) {
                     <form method="POST">
                         <input type="hidden" name="trade_type" value="<?= htmlspecialchars($type) ?>">
                         <input type="hidden" name="currency" value="<?= htmlspecialchars($currency) ?>">
-                        <input type="hidden" name="from_amount" value="<?= htmlspecialchars((string)$amount) ?>">
+                        <input type="hidden" name="amount" value="<?= htmlspecialchars((string)$amount) ?>">
 
                         <button type="submit" name="action" value="confirm"
                                 class="btn btn-success w-100" <?= $total === null ? 'disabled' : '' ?>>
