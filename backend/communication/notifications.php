@@ -1,19 +1,52 @@
 <?php
 require_once __DIR__ . '/../database.php';
-require_once __DIR__ . '/../processors/mail_processor.php';
+require_once __DIR__ . '/../clients/log_publisher.php';
+require_once __DIR__ . '/../trading/history.php';
 
-function sendUserEmail($userId, $username)
+// Enable trade alerts
+function trade_alert($userId, $tradeEnabled)
 {
     global $conn;
 
-    $stmt = $conn->prepare("SELECT email FROM users WHERE user_id = ?"); // retrieve user_id
-    $stmt->bind_param("i", $userId);
-    $stmt->execute();
-    $row = $stmt->get_result()->fetch_assoc(); // $row = email
-
-    if (!$row) {
-        return ["success" => false, "error" => "No email on file"];
+    try {
+        $stmt = $conn->prepare(
+            "INSERT INTO alerts (user_id, trade_enabled) 
+            VALUES (?, ?)
+            ON DUPLICATE KEY UPDATE trade_enabled = VALUES(trade_enabled)"
+        );
+        $stmt->bind_param("ii", $userId, $tradeEnabled);
+        $stmt->execute();
+    } catch (Throwable $e) {
+        publishLog($e->getMessage(), 'database_error');
+        return ["success" => false, "error" => "Query attempt failed"];
     }
 
-    return SendEmail(["emails" => [$row["email"] => $username]]);
+    return [
+        "success" => true,
+        "trade_enabled" => $tradeEnabled
+    ]; 
+}
+
+// Enable rate alerts
+function rate_alert($userId, $rateEnabled)
+{
+    global $conn;
+
+    try {
+        $stmt = $conn->prepare(
+            "INSERT INTO alerts (user_id, rate_enabled) 
+            VALUES (?, ?)
+            ON DUPLICATE KEY UPDATE rate_enabled = VALUES(rate_enabled)"
+        );
+        $stmt->bind_param("ii", $userId, $rateEnabled);
+        $stmt->execute();
+    } catch (Throwable $e) {
+        publishLog($e->getMessage(), 'database_error');
+        return ["success" => false, "error" => "Query attempt failed"];
+    }
+
+    return [
+        "success" => true,
+        "rate_enabled" => $rateEnabled
+    ]; 
 }

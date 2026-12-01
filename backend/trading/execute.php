@@ -47,11 +47,19 @@ function executeTrade($userId, $fromCode, $toCode, $fromAmount)
             $tradeRate
         );
 
-        $conn->commit();
+        $stmt = $conn->prepare("SELECT trade_enabled FROM alerts WHERE user_id = ?");
+        $stmt->bind_param("i", $userId);
+        $stmt->execute();
+        $alert = $stmt->get_result()->fetch_assoc();
 
+        if ($alert && $alert['trade_enabled'] == 1) {
+            return error_log('Trade alert email: ' . json_encode(sendUserEmail($userId, $username)));
+            //return sendUserEmail($userId, $username);
+        }
+
+        $conn->commit();
     } catch (Exception $e) {
-        $conn->rollback();
-        return ["success" => false, "error" => "Trade failed"];
+        publishLog('Trade alert email failed: ' . $e->getMessage(), 'trade_error');
     }
 
     return [

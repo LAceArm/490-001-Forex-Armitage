@@ -56,12 +56,15 @@ function requestProcessor($request)
                     $userId,
                     $request["from_code"] ?? "",
                     $request["to_code"] ?? "",
-                    $request["from_amount"] ?? 0
+                    $request["from_amount"] ?? 0,
+                    $session['username']
                 );
 
             /* Watchlists */
             case "get_watchlists":
-                return getWatchlists($userId);
+                return getWatchlists(
+                    $userId
+                );
             
             case "create_watchlist":
                 return createWatchlist(
@@ -78,7 +81,7 @@ function requestProcessor($request)
             case "add_watchlist_item":
                 return addWatchlistItem(
                     $userId,
-                    (int)($request["watchlist_id"] ?? 0),
+                    (int)($request["watchlist_id"] ?? 0),   
                     $request["currency_code"] ?? ""
                 );
 
@@ -91,10 +94,16 @@ function requestProcessor($request)
 
             /* Communications */
             case "rate_alert":
-                return rate_alert($userId, $enabled);
-
+                return rate_alert(
+                    $userId, 
+                    $request["rate_enabled"],
+                );
+  
             case "trade_alert":
-                return trade_alert($userId, $enabled);
+                return trade_alert(
+                    $userId,
+                    $request["trade_enabled"],
+                );
 
             default:
                 return ["success" => false, "error" => "Unknown request type"];
@@ -102,13 +111,10 @@ function requestProcessor($request)
     } catch (Throwable $e) {
         $requestType = $request['type'] ?? 'unknown';
         
-        error_log('Backend processing failed for request: ' . $requestType);
-
-        publishLog(
-            'Backend processing failed for request: ' . $requestType, 'backend_error');
+        publishLog('Backend processing failed for request: ' . $requestType, 'backend_error');
        
         return [
-            'seccess' => false,
+            'success' => false,
             'error' => 'Service unavailable',
             'error_code' =>  'BACKEND_ERROR'
         ];
