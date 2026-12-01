@@ -1,7 +1,8 @@
 <?php
-require_once __DIR__ . '/clients/log_publisher.php';
+require_once __DIR__ . '/../clients/log_publisher.php';
 require_once __DIR__ . '/../authentication/authentication.php';
 require_once __DIR__ . '/../communication/notifications.php';
+require_once __DIR__ . '/../communication/send_mail.php';
 require_once __DIR__ . '/../trading/trading.php';
 require_once __DIR__ . '/../rates/rates.php';
 require_once __DIR__ . '/../rates/watchlists.php';
@@ -90,10 +91,10 @@ function requestProcessor($request)
 
             /* Communications */
             case "rate_alert":
-                return rate_alert($userId, $alert);
+                return rate_alert($userId, $enabled);
 
-            case "send_email":
-                return sendUserEmail($userId, $session["username"]);
+            case "trade_alert":
+                return trade_alert($userId, $enabled);
 
             default:
                 return ["success" => false, "error" => "Unknown request type"];
