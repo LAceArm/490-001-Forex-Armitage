@@ -1,0 +1,1 @@
+<p>Rate Email Test</p>
