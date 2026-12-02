@@ -7,7 +7,7 @@
 	require_once __DIR__."/lib/rabbitMQLib.inc";
 	
 	if(!isset($argv[1])){ //[0] is the name of the file. [1] would be the directory to the tar ball
-		echo "MISSING FILE NAME ARGUMENTS \n"
+		echo "MISSING FILE NAME ARGUMENTS \n";
 		exit;	
 	}
 
