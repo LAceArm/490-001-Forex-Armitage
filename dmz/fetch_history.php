@@ -2,14 +2,7 @@
 require_once __DIR__ . '/logging/log_publisher.php';
 function getRateHistory()
 {
-    $symbols = [
-        "USD/JPY",
-        "USD/GBP",
-        "USD/EUR",
-        "USD/CNY",
-        "USD/CHF",
-        "USD/AED"
-    ];
+    $symbols = getSymbols();
 
     $endDate = date("Y-m-d");
     $startDate = date("Y-m-d", strtotime("-1 year"));
