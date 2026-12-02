@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../clients/log_publisher.php';
+require_once __DIR__ . '/../communication/trade_alert.php';
 
 function executeTrade($userId, $fromCode, $toCode, $fromAmount)
 {
@@ -31,6 +32,8 @@ function executeTrade($userId, $fromCode, $toCode, $fromAmount)
     $tradeRate = $toAmount / $fromAmount;
 
     try {
+        $holdingsBefore = getPortfolio($userId)["amounts"];
+
         $conn->begin_transaction();
 
         if (!sellCurrency($userId, $fromCurrency["currency_id"], $fromAmount)) {
@@ -56,31 +59,7 @@ function executeTrade($userId, $fromCode, $toCode, $fromAmount)
         return ["success" => false, "error" => "Trade failed"];
     }
 
-    // Functionality for emailing trade confirmation
-    try {
-        // Attaches user_id's trade_enabled value to $stmt --> $alert
-        $stmt = $conn->prepare("SELECT trade_enabled FROM alerts WHERE user_id = ?");
-        $stmt->bind_param("i", $userId);
-        $stmt->execute();
-        $alert = $stmt->get_result()->fetch_assoc();
-
-        // Checks if $alert value is true (1) or false (0)
-        if ($alert && $alert['trade_enabled'] == 1) {
-            $subject = "Trade completed";
-            $data = [
-                "from_code"   => $fromCode,
-                "to_code"     => $toCode,
-                "from_amount" => $fromAmount,
-                "to_amount"   => $toAmount,
-                "trade_rate"  => $tradeRate
-            ];
-
-            // Send email with subject, template, and data
-            SendEmail($userId, $subject, "trade_email", $data);
-        }
-    } catch (Throwable $e) {
-        publishLog('Trade alert email failed: ' . $e->getMessage(), 'email_error');
-    }
+    TradeAlert($userId, $fromCode, $toCode, $fromAmount, $toAmount, $tradeRate, $holdingsBefore);
 
     return [
         "success"     => true,
