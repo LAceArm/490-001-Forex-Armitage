@@ -18,8 +18,6 @@ function getWatchlists($userId)
     $stmt->execute();
     $result = $stmt->get_result();
 
-    $latest = getLatestRates();
-    $previous = getPreviousRates();
     $lists = [];
 
     while ($row = $result->fetch_assoc()) {
@@ -36,8 +34,10 @@ function getWatchlists($userId)
         }
 
         $currencyId = (int)$row["currency_id"];
-        $latestRate = $latest[$currencyId] ?? null;
-        $previousRate = $previous[$currencyId] ?? null;
+        $latest = getLatestRates($currencyId);
+        $previous = getPreviousRates($currencyId, 1);
+        $latestRate = $latest["success"] ? $latest["rate"] : null;
+        $previousRate = $previous["success"] ? $previous["rate"] : null;
 
         $lists[$watchlistId]["currencies"][] = [
             "currency_code" => $row["currency_code"],

@@ -5,7 +5,7 @@ function getCurrencyIdAndRate($currencyCode)
     global $conn;
 
     $stmt = $conn->prepare(
-        "SELECT currency_id 
+        "SELECT currency_id, units_per_usd
         FROM currencies 
         WHERE currency_code = ?"
     );
@@ -17,16 +17,38 @@ function getCurrencyIdAndRate($currencyCode)
         return null;
     }
 
-    $currencyId = (int)$row["currency_id"];
+    return ["currency_id" => (int)$row["currency_id"], "units_per_usd" => (float)$row["units_per_usd"]];
+}
 
-    // USD is the base, so 1 USD = 1 USD
-    if ($currencyCode === "USD") {
-        return ["currency_id" => $currencyId, "units_per_usd" => 1.0];
+// Returns the full list of rates
+function getRates()
+{
+    global $conn;
+
+    $stmt = $conn->prepare(
+        "SELECT currency_code, units_per_usd
+        FROM currencies
+        WHERE currency_code <> 'USD'
+        ORDER BY currency_code"
+    );
+    $stmt->execute();
+    $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+    
+    if (!$rows) {
+        return ["success" => false, "message" => "No rates found"];
     }
+
+    return ["success" => true, "rates" => $rows];
+}
+
+// Latest rate per currency id (units per 1 USD)
+function getLatestRates($currencyId)
+{
+    global $conn;
 
     $stmt = $conn->prepare(
         "SELECT units_per_usd
-        FROM rates
+        FROM currencies
         WHERE currency_id = ?"
     );
     $stmt->bind_param("i", $currencyId);
@@ -34,69 +56,29 @@ function getCurrencyIdAndRate($currencyCode)
     $row = $stmt->get_result()->fetch_assoc();
 
     if (!$row) {
-        return null;
+        return ["success" => false, "message" => "No rate found"];
     }
 
-    return ["currency_id" => $currencyId, "units_per_usd" => (float)$row["units_per_usd"]];
+    return ["success" => true, "rate" => (float)$row["units_per_usd"]];
 }
 
-function getRates()
+// Rate (units per 1 USD) for one currency from $daysBack days ago
+function getPreviousRates($currencyId, $daysBack)
 {
     global $conn;
 
     $stmt = $conn->prepare(
-        "SELECT c.currency_code, r.units_per_usd
-        FROM rates r
-        JOIN currencies c ON c.currency_id = r.currency_id
-        ORDER BY c.currency_code"
-    );
-    $stmt->execute();
-    $rates = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-
-    return ["success" => true, "rates" => $rates];
-}
-
-// Latest rate per currency id (units per 1 USD)
-function getLatestRates()
-{
-    global $conn;
-
-    $stmt = $conn->prepare(
-        "SELECT currency_id, units_per_usd
-        FROM rates"
-    );
-    $stmt->execute();
-    $result = $stmt->get_result();
-
-    $rates = [];
-    while ($row = $result->fetch_assoc()) {
-        $rates[$row["currency_id"]] = (float)$row["units_per_usd"];
-    }
-
-    return $rates;
-}
-
-// Rate per currency id from the day before the newest day in rate_history
-function getPreviousRates()
-{
-    global $conn;
-
-    // Retrieve all but current day's rate
-    $stmt = $conn->prepare(
-        "SELECT currency_id, units_per_usd
+        "SELECT units_per_usd
         FROM rate_history
-        WHERE rate_date = (
-            SELECT DISTINCT rate_date FROM rate_history
-            ORDER BY rate_date DESC
-	    LIMIT 1 OFFSET 1)"
+        WHERE currency_id = ? AND rate_date = CURDATE() - INTERVAL ? DAY"
     );
+    $stmt->bind_param("ii", $currencyId, $daysBack);
     $stmt->execute();
-    $result = $stmt->get_result();
+    $row = $stmt->get_result()->fetch_assoc();
 
-    $rates = [];
-    while ($row = $result->fetch_assoc()) {
-        $rates[$row["currency_id"]] = (float)$row["units_per_usd"];
+    if (!$row) {
+        return ["success" => false, "message" => "No rate found"];
     }
 
-    return $rates;
+    return ["success" => true, "rate" => (float)$row["units_per_usd"]];
 }
