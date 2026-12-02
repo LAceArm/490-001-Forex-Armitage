@@ -76,7 +76,7 @@
 		$todo="scp laa55-scp-server@deploy:$filepath";
 		exec($todo,$output,$canary);
 		if($canary !==0){ 
-			echo "Something went wrong: ".$output.PHP_EOL;
+			echo "Something went wrong: ".PHP_EOL;
 			exit;
 		}
 		echo "New tar ball has been successfully copied. Name should be $filepath. Please deball and link now.".PHP_EOL;

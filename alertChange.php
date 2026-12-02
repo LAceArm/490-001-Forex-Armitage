@@ -3,7 +3,10 @@
 
 $system;
 $thisAction;
-$thisAction = readline("Update or Revert?: ");
+$thisAction = readline("Downloaded Update or Downloaded Previous?: ");
+	while($thisAction !== "Downloaded Update" || $thisAction !== "Downloaded Previous"){ 
+		$thisAction=readline("Please Enter a valid action: ");
+	}
 
 echo "Which system will update?";
 echo "\n1 for FrontEnd QA\n2 for FrontEnd Production\n3 for Backend QA\n4 for Back End Production\n5 for DMZ QA\n6 for DMZ Produciton\n";

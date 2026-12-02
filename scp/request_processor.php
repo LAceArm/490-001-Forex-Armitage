@@ -7,7 +7,7 @@
 //3. Revert to a previous version.
 //Because of how I picture this thing working, revert will be done on demand. If a tarball has been corrupted, it will be deleted by the host system 
 //and the download will stop.
-require_once __DIR__."/VersionUpdate.php"
+require_once __DIR__."/VersionUpdate.php";
 function scp_requestor($request){
 	if(!isset($request["action"])){
 		echo "No action set".PHP_EOL;
@@ -15,7 +15,7 @@ function scp_requestor($request){
 	}       		
 	$action=$request["action"];
 	switch($action){ 
-		case "New Update": 
+	case "New Update": 
 			if(!isset($request["System Name"]) || !isset($request["Version Name"])){ 
 				return array("success"=>false,"Message"=> "Missing necessary fields");
 			}
