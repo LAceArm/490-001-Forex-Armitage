@@ -28,7 +28,7 @@
 
 	$client=new rabbitMQClient('SCPFoundation.ini','Foundation');
 	
-	$message=array("type"=>"New Update","System Name"=>"DMZQualityAssurance","Version Name"=>$name);
+	$message=array("action"=>"New Update","System Name"=>"DMZQualityAssurance","Version Name"=>$name);
 		
 	$client->publish($message); // Does not expect a response at all  
 
