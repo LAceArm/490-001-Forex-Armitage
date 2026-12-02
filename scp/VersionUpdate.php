@@ -13,7 +13,7 @@
 	/* Updates the update field in the Versions json file. Does NOT send new version
 		* System needs to be one of the valid JSON names */
 	function NewUpdate($versionName,$system){ 
-		global $fliedb;
+		global $filedb;
 		global $datestr;
 
 		$data=json_decode($filedb,true);
@@ -22,7 +22,7 @@
 
 		$new=json_encode($data);
 
-		$flag=$file_put_contents("/home/laa55-scp-server/Deploys/Versions.json",$new);
+		$flag=file_put_contents("/home/laa55-scp-server/Deploys/Versions.json",$new);
 
 		if(!$flag){ 
 			$msg=$datestr."COULD NOT UPDATE JSON.";
