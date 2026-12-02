@@ -15,7 +15,7 @@ function scp_requestor($request){
 	}       		
 	$action=$request["action"];
 	switch($action){ 
-	case "New Update": 
+		case "New Update": 
 			if(!isset($request["System Name"]) || !isset($request["Version Name"])){ 
 				return array("success"=>false,"Message"=> "Missing necessary fields");
 			}
@@ -44,6 +44,9 @@ function scp_requestor($request){
 				return array("success"=>false,"Message"=>"Missing necessary fields");
 			}
 			return RevertPrevious($request["System Name"]);
+		default:
+			echo "UNKNOWN ACTION".PHP_EOL;
+			exit;
 	}
 
 }
