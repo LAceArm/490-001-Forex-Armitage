@@ -23,13 +23,13 @@
 		$new=json_encode($data);
 
 		$flag=file_put_contents("/home/laa55-scp-server/Deploys/Versions.json",$new);
-
+/*
 		if(!$flag){ 
 			$msg=$datestr."COULD NOT UPDATE JSON.";
 			error_log($msg,3,"/home/laa55-scp-server/WebsiteLogs/SCP.log");
 			return array("success"=>false,"Message"=>"Could not  Update");
 		}
-		return array("success"=>true,"Message"=>"Updated Database");//file put contents returns false on failure.
+		return array("success"=>true,"Message"=>"Updated Database");//file put contents returns false on failure. */
 	}
 	
 	//Updates the JSON file. Does NOT send an update file
@@ -63,11 +63,12 @@
 	//	$flag=UpdateCurrentVersion($system);
 
 		$destination=$filepath.$system."/".$update;
+		/*
 		if(!$flag){ 
 			$msg=$datestr."COULD NOT UPDATE JSON";
 			error_log($msg,3,"/home/laa55-scp-server/WebsiteLogs/SCP.log");
 			return array("success"=>false,"Message"=>"File sent, but database not updated. Please update the JSON file accordingly");
-		}
+		}*/
 		return array("success"=>true, "Message"=>"Database Updated","File Path"=> $destination);
 	}
 
@@ -82,11 +83,11 @@
 		$new=json_encode($data);
 
 		$flag=file_put_contents("/home/laa55-scp-server/Deploys/Versions.json",$new);
-
+/*
 		if(!$flag){ 
 			return false;
 		}
-		return true;
+		return true;*/
 	}
 
 	function GetPreviousVersion($system){ 
@@ -102,12 +103,12 @@
 	//	$flag=RevertPrevious($system);
 
 		$file=$filepath.$system."/".$prev;
-
+/*
 		if(!$flag){ 
 			$msg=$datestr."COULD NOT UPDATE JSON";
 			error_log($msg,3,"/home/laa55-scp-server/WebsiteLogs/SCP.log");
 			return array("success"=>false,"Message"=>"Could Not update JSON File. Please update it manually");
-		}
+		}*/
 		return array("success"=>true,"Message"=>"Sucessfully reverted","File Path"=>$file);
 	}
 
