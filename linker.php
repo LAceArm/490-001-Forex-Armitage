@@ -6,22 +6,9 @@
 	 * trick is both will be symbolic links. Whenever there is a new version, the linker will be called. What it will do is it will get the 
 	 * directory where the new version is stored and make symbolic links to the Working Directory*/
 
-	if(!isset($argv[1])){ 
-		echo "MISSING WORKING DIRECTORY".PHP_EOL;
-		exit;
-	}
-	else{ 
-		$workingdir=$argv[1]; //The file in Systemd
-	}
-	if(!isset($argv[2])){
-		echo "MISSING LINKING DIRECTORY".PHP_EOL;
-		exit;
-	}
-	else{
-		$linkingdir=$argv[2]; //The file that has the new version
-	} 
+	$workingdir=readline("Enter Working Directory (The Directory in Systemd)");
 
-
+	$linkingdir=readline("Enter Linking Directory (The Directory with the new version)");
 	
 	$command="ls";
 	$todo=$command." ".$linkingdir;
