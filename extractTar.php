@@ -7,24 +7,19 @@ $endDir;
 
 //get cli arguments and put them in variables to be used;
 //tar file to extract
-if ($argv[1]){
-    echo "\nTrying to extract from " . $argv[1];
-    $tarName = $argv[1];
-} else {
-    echo "\nMust specify where to extract from";
-    exit;
-}
-//directory to extract to
-if ($argv[2]){
-    echo "\nExtracting to " . $argv[2];
-    $endDir = " -C " . $argv[2];
+
+$tarName=readline("Enter an archive to extract from: ");
+
+exec("tar -tf $tarName &> /dev/null",$output,$canary);
+
+if(empty($output)){
+	echo "Bad archive".PHP_EOL;
+	exit;
 }
 
-$doThis = "tar -xvf " . $tarName;
+$endDir=readline("Enter where the archive will be extracted to: ");
 
-if (isset($endDir)){
-    $doThis .= $endDir;
-}
+$doThis = "tar -xvf " . $tarName  . " -C ".$endDir;
 
 exec($doThis, $output, $result);
 echo "\nAfter tar status $result\n";
