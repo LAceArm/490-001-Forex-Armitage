@@ -6,25 +6,9 @@ $addDirs = "";
 $verID;
 $tarName;
 
-//get cli arguments and put them in variables to be used;
-/*
-if ($argv[1]){
-    echo "\nTar file name will be " . $argv[1] . ".tar.gz\n";
-    $tarName = $argv[1] . ".tar.gz";
-} else {
-    echo "\nThere must also be a tar file name\n";
-    exit;
-}*/
 $tarName=readline("What will the name of the tarball be?: ");
-/*
-if(isset($argv[2])){ 
-	echo "\n The following directory will be compressed:".$argv[2];
-	$folder=$argv[2];
-}
-else{ 
-	echo"\n Please specify the directory to be compressed\n";
-	exit;
-}*/
+$tarName.=".tar.gz";
+
 $folder=readline("Which directory will be compressed?: ");
 
 //assign variable with universal cli command to
