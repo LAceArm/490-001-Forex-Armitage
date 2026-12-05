@@ -9,13 +9,11 @@ function getPortfolio($userId)
     $portfolio = $stmt->get_result()->fetch_assoc();
 
     $stmt = $conn->prepare(
-        "SELECT c.currency_code,
-            p.amount,
-            IF(c.currency_code = 'USD', p.amount, p.amount / r.units_per_usd) AS usd_value
-        FROM positions p
-        JOIN currencies c ON c.currency_id = p.currency_id
-        LEFT JOIN rates r ON r.currency_id = p.currency_id
-        WHERE p.user_id = ?"
+        "SELECT c.currency_code, p.amount, p.amount / c.units_per_usd AS usd_value
+         FROM positions p
+         JOIN currencies c ON c.currency_id = p.currency_id
+         WHERE p.user_id = ?
+         ORDER BY c.currency_code"
     );
     $stmt->bind_param("i", $userId);
     $stmt->execute();
