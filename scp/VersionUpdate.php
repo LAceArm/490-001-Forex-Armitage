@@ -33,8 +33,7 @@
 	
 	//Updates the JSON file. Does NOT send an update file
 	function UpdateCurrentVersion($system){ 
-		global $filedb;
-		$data=json_decode($filedb,true);
+		$data=json_decode(file_get_contents("/home/laa55-scp-server/Deploys/Versions.json"),true);
 
 		$current=$data[$system]["Current Version File"];
 		$data[$system]["Current Version File"]=$data[$system]["Update Version File"];
