@@ -6,7 +6,6 @@
 	 * will then be updated manually. */
 	require_once __DIR__."/lib/rabbitMQLib.inc";
 
-	$filedb=file_get_contents("/home/laa55-scp-server/Deploys/Versions.json");
 	$filepath="/home/laa55-scp-server/Deploys/";
 	$datestr=date("Y/m/d H:i:s").": ";
 
@@ -52,31 +51,20 @@
 	}
 
 	function GetNewUpdate($system){ 
-		global $filedb;
 		global $datestr;
-		$data=json_decode($filedb,true);
+		$data=json_decode(file_get_contents("/home/laa55-scp-server/Deploys/Versions.json"),true);
 
 		$update=$data[$system]["Update Version File"];
 
-		//exec("scp /home/laa55-scp-server/Deploys/$system/$update $username@$ip:$directory",$output,$flag);
-
-	//	$flag=UpdateCurrentVersion($system);
 
 		$destination=$filepath.$system."/".$update;
-		/*
-		if(!$flag){ 
-			$msg=$datestr."COULD NOT UPDATE JSON";
-			error_log($msg,3,"/home/laa55-scp-server/WebsiteLogs/SCP.log");
-			return array("success"=>false,"Message"=>"File sent, but database not updated. Please update the JSON file accordingly");
-		}*/
+
 		return array("success"=>true, "Message"=>"Database Updated","File Path"=> $destination);
 	}
 
 	/*Will overwrite previous version */
 	function RevertPrevious($system){ 
-		global $filedb;
-
-		$data=json_decode($filedb,true);
+		$data=json_decode(file_get_contents("/home/laa55-scp-server/Deploys/Versions.json"),true);
 
 		$data[$system]["Current Version File"]=$data[$system]["Previous Version File"];
 
@@ -94,7 +82,7 @@
 		global $filedb;
 		global $datestr;
 		global $filepath;
-		$data=json_decode($filedb,true);
+		$data=json_decode(file_get_contents("/home/laa55-scp-server/Deploys/Versions.json"),true);
 
 		$prev=$data[$system]["Previous Version File"];
 
