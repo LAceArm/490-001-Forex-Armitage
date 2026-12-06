@@ -57,7 +57,7 @@
 		$update=$data[$system]["Update Version File"];
 
 
-		$destination=$filepath.$system."/".$update;
+		$destination="/home/laa55-scp-server/Deploys/$system/$update";
 
 		return array("success"=>true, "Message"=>"Database Updated","File Path"=> $destination);
 	}
