@@ -203,8 +203,6 @@ class rabbitMQClient
 	# Processes responses. No idea how this will be used. Fun!
 	function process_response($response)
 	{
-		echo "CLIENT RECEIVED RESPONSE\n";
-		var_dump($response);
 		
 		# Mystery function!
 		$uid = $response->getCorrelationId();
