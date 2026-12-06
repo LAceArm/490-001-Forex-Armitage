@@ -35,7 +35,7 @@
 				echo "Invalid operation\n";
 				exit;	
 		}
-		$todo="scp laa55-scp-server@deploy:$filepath";
+		$todo="scp laa55-scp-server@deploy:$filepath .";
 		exec($todo,$output,$canary);
 		if($canary !==0){ 
 			echo "Something went wrong: ".$output.PHP_EOL;
@@ -73,7 +73,7 @@
 				echo "Invalid operation\n";
 				exit;	
 		}
-		$todo="scp laa55-scp-server@deploy:$filepath";
+		$todo="scp laa55-scp-server@deploy:$filepath .";
 		exec($todo,$output,$canary);
 		if($canary !==0){ 
 			echo "Something went wrong: ".PHP_EOL;
