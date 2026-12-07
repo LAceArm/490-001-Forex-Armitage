@@ -70,7 +70,9 @@ function getPreviousRates($currencyId, $daysBack)
     $stmt = $conn->prepare(
         "SELECT units_per_usd
         FROM rate_history
-        WHERE currency_id = ? AND rate_date = CURDATE() - INTERVAL ? DAY"
+        WHERE currency_id = ? AND rate_date <= CURDATE() - INTERVAL ? DAY
+        ORDER BY rate_date DESC
+        LIMIT 1"
     );
     $stmt->bind_param("ii", $currencyId, $daysBack);
     $stmt->execute();

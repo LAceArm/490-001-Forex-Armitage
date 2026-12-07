@@ -36,13 +36,13 @@ function getWatchlists($userId)
         $currencyId = (int)$row["currency_id"];
         $latest = getLatestRates($currencyId);
         $previous = getPreviousRates($currencyId, 1);
-        $latestRate = $latest["success"] ? $latest["rate"] : null;
-        $previousRate = $previous["success"] ? $previous["rate"] : null;
+        $latestRate = $latest["rate"];
+        $previousRate = $previous["rate"];
 
         $lists[$watchlistId]["currencies"][] = [
-            "currency_code" => $row["currency_code"],
-            "usd_per_unit" => $latestRate ? 1 / $latestRate : null,
-            "change_percent" => ($latestRate && $previousRate) ? ($previousRate / $latestRate - 1) * 100 : null
+            "currency_code"  => $row["currency_code"],
+            "usd_per_unit"   => 1 / $latestRate,
+            "change_percent" => ($previousRate / $latestRate - 1) * 100
         ];
     }
 
@@ -85,6 +85,7 @@ function deleteWatchlist($userId, $watchlistId)
     $stmt = $conn->prepare("DELETE FROM watchlists WHERE watchlist_id = ? AND user_id = ?");
     $stmt->bind_param("ii", $watchlistId, $userId);
     $stmt->execute();
+    
 
     return ["success" => $stmt->affected_rows > 0];
 }

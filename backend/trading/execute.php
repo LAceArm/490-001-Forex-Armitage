@@ -32,7 +32,7 @@ function executeTrade($userId, $fromCode, $toCode, $fromAmount)
     $tradeRate = $toAmount / $fromAmount;
 
     try {
-        $holdingsBefore = getPortfolio($userId)["holdings"];
+        $holdingsBefore = getPortfolio($userId)["amounts"];
 
         $conn->begin_transaction();
 

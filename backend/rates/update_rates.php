@@ -7,7 +7,7 @@ require_once __DIR__ . '/../clients/log_publisher.php';
 $reply = sendToDmz(["type" => "get_current_rates"]);
 
 if (!$reply["success"]) {
-	publishLog("Rate update failed, DMZ error: " . ($reply["error"] ?? "unknown"), "rates_error");
+	publishLog("Rate update failed, DMZ error: " . $reply["error"], "rates_error");
 	exit(1);
 }
 
@@ -20,7 +20,6 @@ foreach ($reply["rates"] as $row) {
 
 	// Retrieve currency id and rate
 	$currency = getCurrencyIdAndRate($currencyCode);
-
 	if (!$currency) {
 		publishLog("Rate update skipped unknown currency: $currencyCode", "rates_error");
 		continue;
@@ -37,6 +36,7 @@ foreach ($reply["rates"] as $row) {
 	$stmt->bind_param("is", $currencyId, $rateDate);
 	$stmt->execute();
 
+	// Insert values into rate_history table
 	$stmt = $conn->prepare("INSERT INTO rate_history (units_per_usd, currency_id, rate_date) VALUES (?, ?, ?)");
 	$stmt->bind_param("dis", $rate, $currencyId, $rateDate);
 	$stmt->execute();
