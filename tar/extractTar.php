@@ -17,9 +17,8 @@ if(empty($output)){
 	exit;
 }
 
-$endDir=readline("Enter where the archive will be extracted to: ");
 
-$doThis = "tar -xvf " . $tarName  . " -C ".$endDir;
+$doThis = "tar -xvf " . $tarName  . " -C ~";
 
 exec($doThis, $output, $result);
 echo "\nAfter tar status $result\n";
