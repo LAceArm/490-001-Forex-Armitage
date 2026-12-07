@@ -1,5 +1,5 @@
 *.ini
-*.ini
 *.log
 .env
+composer.*
 vendor/
