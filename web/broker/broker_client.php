@@ -12,7 +12,7 @@ function send_to_broker(array $payload): array
 {
         $prev = getcwd();
 
-        chdir(__DIR__ . '/../lib');
+        chdir(__DIR__ . '/../../lib');
 
         require_once('get_host_info.inc');
         require_once('rabbitMQLib.inc');

@@ -1,6 +1,6 @@
 #!/usr/bin/php 
 <?php
-	require_once __DIR__."/db/lib/rabbitMQLib.inc"; #Not a permanent solution
+	require_once __DIR__."/../lib/rabbitMQLib.inc"; #Not a permanent solution
 	function request_update($system){
 		$requestor=new rabbitMQClient("SCPFoundation.ini","Foundation");
 		

@@ -4,7 +4,7 @@
  * After yesterday's testing, I came to the conclusion that 5 scripts that do the same thing is not optimal. This is probably obvious, but 
  * it wasn't to me when I started working on this. Instead of the Command Line arguments of previous send ball scripts, this one uses php readline. 
  * */
-	require_once __DIR__."/db/lib/rabbitMQLib.inc";
+	require_once __DIR__."/../lib/rabbitMQLib.inc";
 
 	$filepath=readline("Enter the absolute directory to the tar ball:");
 
