@@ -1,15 +1,10 @@
 <?php
 require_once __DIR__ . '/logging/log_publisher.php';
+require_once __DIR__ . '/currencies.php';
+
 function getCurrentRates()
 {
-    $symbols = [
-        "USD/JPY",
-        "USD/GBP",
-        "USD/EUR",
-        "USD/CNY",
-        "USD/CHF",
-        "USD/AED"
-    ];
+    $symbols = getSymbols();
 
     $rates = [];
     $errors = [];
