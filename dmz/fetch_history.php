@@ -1,5 +1,5 @@
 <?php
-
+require_once __DIR__ . '/logging/log_publisher.php';
 function getRateHistory()
 {
     $symbols = [
@@ -15,6 +15,7 @@ function getRateHistory()
     $startDate = date("Y-m-d", strtotime("-1 year"));
 
     $history = [];
+    $errors = [];
 
     foreach ($symbols as $symbol) {
 
@@ -26,13 +27,27 @@ function getRateHistory()
              . "&from=" . $startDate
              . "&to=" . $endDate;
 
-        $response = file_get_contents($url);
+        $response = @file_get_contents($url);
 
         if ($response === false) {
+            $errors[] = "Failed to fetch history for $symbol";
+
+	    error_log("Failed to fetch history for $symbol");
+ 	    publishLog("Failed to fetch history for $symbol", "api_error");
+
             continue;
         }
 
         $data = json_decode($response, true);
+
+        if (!is_array($data)) {
+            $errors[] = "Invalid history response for $symbol";
+
+	   error_log("Invalid history response for $symbol");
+ 	   publishLog("Invalid history response for $symbol", "api_error");
+
+            continue;
+        }
 
         foreach ($data as $row) {
 
@@ -49,9 +64,22 @@ function getRateHistory()
         }
     }
 
+    if (empty($history)) {
+	error_log("Unable to retrieve rate history");
+	publishLog("Unable to retrieve rate histroy", "api_error");
+
+
+        return [
+            "success" => false,
+            "error" => "Unable to retrieve rate history",
+            "details" => $errors
+        ];
+    }
+
     return [
         "success" => true,
-        "history" => $history
+        "history" => $history,
+        "errors" => $errors
     ];
 }
 ?>
