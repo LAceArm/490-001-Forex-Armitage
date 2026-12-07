@@ -4,21 +4,23 @@ require_once __DIR__ . '/../broker/session_check.php'; // Checks if session key 
 require_once __DIR__ . '/../helpers/format.php';
 
 // Asks DB side for user's holdings
-$portfolioReply = sendToBackend([
+$portfolio = sendToBackend([
     'type'        => 'get_portfolio',
     'session_key' => $_SESSION['session_key']
 ]);
 
 // Asks DB side for user's trade history
-$tradesReply = sendToBackend([
+$history = sendToBackend([
     'type'        => 'get_trades',
     'session_key' => $_SESSION['session_key']
 ]);
 
-$gainRows = []; // One row per currency owned
+$rows = [];
 $portfolioValue = 0;
+$totalGain = 0;
+$cost = 0;
 
-foreach ($portfolioReply['holdings'] as $holding) {
+foreach ($portfolio['holdings'] as $holding) {
     $portfolioValue += $holding['usd_value'];
 
     // Sold-out currencies have nothing to measure
@@ -26,42 +28,34 @@ foreach ($portfolioReply['holdings'] as $holding) {
         continue;
     }
 
-    $usdSpent = 0;
-    $unitsBought = 0;
+    $spent = 0;
+    $bought = 0;
 
-    foreach ($tradesReply['trades'] as $trade) {
-        if ($trade['from_code'] == 'USD' && $trade['to_code'] == $holding['currency_code']) {
-            $usdSpent += $trade['from_amount'];
-            $unitsBought += $trade['to_amount'];
+    foreach ($history['trades'] as $trade) {
+        if ($trade['to_code'] == $holding['currency_code']) {
+            $spent += $trade['from_amount'];
+            $bought += $trade['to_amount'];
         }
     }
 
-    $usdPerUnit = $holding['usd_value'] / $holding['amount']; // USD value of 1 unit
+    $price = $holding['usd_value'] / $holding['amount'];
+    $avgPrice = $spent / $bought;
+    $gain = $holding['amount'] * ($price - $avgPrice);
+    
+    $totalGain += $gain;
+    $cost += $holding['amount'] * $avgPrice;
 
-    // Average USD paid per unit (USD itself is always 1)
-    $purchaseUsdPerUnit = null;
-    $gain = null;
-
-    if ($unitsBought > 0) {
-        $purchaseUsdPerUnit = $usdSpent / $unitsBought;
-        $gain = $holding['amount'] * ($usdPerUnit - $purchaseUsdPerUnit);
-    }
-
-    $gainRows[] = [
-        'currency_code'         => $holding['currency_code'],
-        'amount'                => $holding['amount'],
-        'purchase_usd_per_unit' => $purchaseUsdPerUnit,
-        'usd_per_unit'          => $usdPerUnit,
-        'gain'                  => $gain
+    $rows[] = [
+        'code'      => $holding['currency_code'],
+        'amount'    => $holding['amount'],
+        'avg_price' => $avgPrice,
+        'price'     => $price,
+        'gain'      => $gain
     ];
 }
 
 // Overall performance
-$startingCash = $portfolioReply['starting_cash'];
-$totalGain = $portfolioValue - $startingCash;
-$performancePercent = $startingCash != 0
-    ? $totalGain / $startingCash * 100
-    : null;
+$performancePercent = $cost != 0 ? $totalGain / $cost * 100 : null;
 ?>
 
 <!DOCTYPE html>
@@ -103,20 +97,7 @@ $performancePercent = $startingCash != 0
 
         <div class="row g-4 mb-4">
 
-            <div class="col-12 col-md-6 col-lg-3">
-                <div class="card shadow-sm border-0 rounded-4 h-100">
-                    <div class="card-body p-4 text-center">
-                        <h2 class="fs-6 fw-semibold text-secondary mb-3">
-                            Initial Portfolio Value
-                        </h2>
-                        <p class="fs-3 fw-bold text-primary mb-0">
-                            <?= formatMoney($startingCash) ?>
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-12 col-md-6 col-lg-3">
+            <div class="col-12 col-md-6 col-lg-4">
                 <div class="card shadow-sm border-0 rounded-4 h-100">
                     <div class="card-body p-4 text-center">
                         <h2 class="fs-6 fw-semibold text-secondary mb-3">
@@ -129,7 +110,7 @@ $performancePercent = $startingCash != 0
                 </div>
             </div>
 
-            <div class="col-12 col-md-6 col-lg-3">
+            <div class="col-12 col-md-6 col-lg-4">
                 <div class="card shadow-sm border-0 rounded-4 h-100">
                     <div class="card-body p-4 text-center">
                         <h2 class="fs-6 fw-semibold text-secondary mb-3">
@@ -142,7 +123,7 @@ $performancePercent = $startingCash != 0
                 </div>
             </div>
 
-            <div class="col-12 col-md-6 col-lg-3">
+            <div class="col-12 col-md-6 col-lg-4">
                 <div class="card shadow-sm border-0 rounded-4 h-100">
                     <div class="card-body p-4 text-center">
                         <h2 class="fs-6 fw-semibold text-secondary mb-3">
@@ -177,26 +158,14 @@ $performancePercent = $startingCash != 0
                         </thead>
 
                         <tbody>
-                            <?php foreach ($gainRows as $gainRow): ?>
+                            <?php foreach ($rows as $row): ?>
                                 <tr>
-                                    <td>
-                                        <?= htmlspecialchars($gainRow['currency_code']) ?>
-                                    </td>
-
-                                    <td>
-                                        <?= number_format($gainRow['amount'], 2) ?>
-                                    </td>
-
-                                    <td>
-                                        <?= formatRate($gainRow['purchase_usd_per_unit']) ?>
-                                    </td>
-
-                                    <td>
-                                        <?= formatRate($gainRow['usd_per_unit']) ?>
-                                    </td>
-
-                                    <td class="fw-semibold <?= $gainRow['gain'] === null ? 'text-secondary' : ($gainRow['gain'] >= 0 ? 'text-success' : 'text-danger') ?>">
-                                        <?= formatMoney($gainRow['gain']) ?>
+                                    <td><?= htmlspecialchars($row['code']) ?></td>
+                                    <td><?= number_format($row['amount'], 2) ?></td>
+                                    <td><?= formatRate($row['avg_price']) ?></td>
+                                    <td><?= formatRate($row['price']) ?></td>
+                                    <td class="fw-semibold <?= $row['gain'] >= 0 ? 'text-success' : 'text-danger' ?>">
+                                        <?= formatMoney($row['gain']) ?>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
