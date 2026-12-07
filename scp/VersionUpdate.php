@@ -21,14 +21,7 @@
 
 		$new=json_encode($data);
 
-		$flag=file_put_contents("/home/laa55-scp-server/Deploys/Versions.json",$new);
-/*
-		if(!$flag){ 
-			$msg=$datestr."COULD NOT UPDATE JSON.";
-			error_log($msg,3,"/home/laa55-scp-server/WebsiteLogs/SCP.log");
-			return array("success"=>false,"Message"=>"Could not  Update");
-		}
-		return array("success"=>true,"Message"=>"Updated Database");//file put contents returns false on failure. */
+		file_put_contents("/home/laa55-scp-server/Deploys/Versions.json",$new);
 	}
 	
 	//Updates the JSON file. Does NOT send an update file
@@ -97,6 +90,26 @@
 			return array("success"=>false,"Message"=>"Could Not update JSON File. Please update it manually");
 		}*/
 		return array("success"=>true,"Message"=>"Sucessfully reverted","File Path"=>$file);
+	}
+
+	function read(){
+		/*laa55 12/7/2026: This function will read from the json file in the deploys directory, and then delete the file.
+			* Hopefully, this fixes any issues with the file reads being incorrect. */
+		$json=file_get_contents("/home/laa55-scp-server/Deploys/Versions.json");
+
+		$jason=json_decode($json,true);
+
+		exec("rm /home/laa55-scp-server/Deploys/Versions.json",$output,$code);
+
+		return $jason;
+	}
+
+	function write($content){ 
+		$json=json_encode($content);
+
+		exec("touch /home/laa55-scp-server/Deploys/Versions.json",$output,$code);
+
+		file_put_contents("/home/laa55-scp-server/Deploys/Versions.json",$json);
 	}
 
 ?>
