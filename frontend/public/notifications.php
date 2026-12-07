@@ -1,12 +1,33 @@
-
 <?php
-session_start();
+require_once __DIR__ . '/../broker/session_check.php'; // Loads session check
+require_once __DIR__ . '/../clients/backend_client.php';
 
-if (empty($_SESSION['user_id'])) {
-    header('Location: login.php');
-    exit;
+$key = $_SESSION['session_key'];
+
+if ($_SERVER['REQUEST_METHOD']	=== 'POST' && isset($_POST['save_alerts'])) {
+    $tradeEnabled = isset($_POST['trade_alert']);
+    $_SESSION['trade_alert'] = $tradeEnabled;
+
+    $rateEnabled = isset($_POST['rate_alert']);
+    $_SESSION['rate_alert'] = $rateEnabled;
+
+    sendToBackend([
+            'type' => 'trade_alert',
+            'session_key' => $key,
+            'trade_enabled' => $tradeEnabled ? 1 : 0 // True : False
+    ]);
+
+    sendToBackend([
+            'type' => 'rate_alert',
+            'session_key' => $key,
+            'rate_enabled' => $rateEnabled ? 1 : 0 // True : False
+    ]);
 }
 
+$trade_alert = !empty($_SESSION['trade_alert']);
+$rate_alert = !empty($_SESSION['rate_alert']);
+
+/*
 $notifications = [];
 $unreadCount = 0;
 
@@ -21,6 +42,7 @@ $message = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $message = 'Notification actions are not available yet.';
 }
+*/
 ?>
 
 <!DOCTYPE html>
@@ -29,9 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Notifications | Forex Armitage</title>
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
@@ -54,7 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </nav>
 
-    <main class="container py-5">
+    <!--main class="container py-5">
 
         <div class="text-center mb-4">
 
@@ -196,14 +216,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
 
         </section>
+        
 
+        
         <div class="text-center mt-4">
             <a href="home.php" class="btn btn-outline-primary fw-semibold px-4 py-2">
                 Back to Home
             </a>
         </div>
 
-    </main>
-
+    </main-->
+        <section>
+            <div>
+                <form method="POST" action="notifications.php">
+                    <!--Trade Alerts-->
+                    <label name="alert">Click to enable trade notifications: </label>
+                    <input type="checkbox" name="trade_alert" <?= $trade_alert ? 'checked' : '' ?>>
+                    <!--Rate Change Alerts-->
+                    <label name="alert">Click to enable rate notifications: </label>
+                    <input type="checkbox" name="rate_alert" <?= $rate_alert ? 'checked' : '' ?>>
+                    
+                    <button type="submit" name="save_alerts" class="btn btn-primary btn-sm fw-semibold">Save</button>
+                </form>
+            </div>
+        </section>
 </body>
 </html>
