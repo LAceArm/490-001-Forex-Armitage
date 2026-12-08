@@ -15,8 +15,11 @@
 		global $filedb;
 		global $datestr;
 
-		$data=json_decode($filedb,true);
-		
+		/*Change... does something idk*/
+		$data=json_decode(file_get_contents("/home/laa55-scp-server/Deploys/Versions.json"),true);		
+
+                //$data=json_decode($filedb,true);
+
 		$data[$system]["Update Version File"]=$versionName;
 
 		$new=json_encode($data);
@@ -82,7 +85,7 @@
 
 	//	$flag=RevertPrevious($system);
 
-		$file=$filepath.$system."/".$prev;
+		$file="/home/laa55-scp-server/Deploys/$system/$prev";
 /*
 		if(!$flag){ 
 			$msg=$datestr."COULD NOT UPDATE JSON";
