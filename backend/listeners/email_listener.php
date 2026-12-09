@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../lib/rabbitMQLib.inc';
+require_once __DIR__ . '/../../lib/rabbitMQLib.inc';
 require_once __DIR__ . '/../processors/mail_processor.php';
 
 chdir(__DIR__ . '/../config');
