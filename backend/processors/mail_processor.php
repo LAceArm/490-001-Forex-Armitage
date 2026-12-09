@@ -16,7 +16,7 @@ function renderTemplate($template, $data) {
 	return ob_get_clean();
 }
 
-function SendEmail($userId, $subject, $template, $data) {
+function sendEmail($userId, $subject, $template, $data) {
 	$postman = getMail();
 
 	global $conn;

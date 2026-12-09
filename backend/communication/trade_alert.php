@@ -3,7 +3,7 @@ require_once __DIR__ . '/../clients/log_publisher.php';
 require_once __DIR__ . '/../processors/mail_processor.php';
 require_once __DIR__ . '/../trading/portfolio.php';
 
-function TradeAlert($userId, $fromCode, $toCode, $fromAmount, $toAmount, $tradeRate, $holdingsBefore)
+function sendTradeAlert($userId, $fromCode, $toCode, $fromAmount, $toAmount, $tradeRate, $holdingsBefore)
 {
     global $conn;
     
@@ -38,7 +38,7 @@ function TradeAlert($userId, $fromCode, $toCode, $fromAmount, $toAmount, $tradeR
         ];
 
         // Send email with subject, template, and data
-        SendEmail($userId, $subject, "trade_email", $data);
+        sendEmail($userId, $subject, "trade_email", $data);
     } catch (Throwable $e) {
         publishLog('Trade alert email failed: ' . $e->getMessage(), 'email_error');
     }

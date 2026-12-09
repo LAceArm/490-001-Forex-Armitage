@@ -4,7 +4,7 @@ require_once __DIR__ . '/../processors/mail_processor.php';
 require_once __DIR__ . '/../rates/rates.php';
 require_once __DIR__ . '/../trading/portfolio.php';
 
-function RateAlert($userId) 
+function sendRateAlert($userId) 
 {
     global $conn;
     
@@ -60,7 +60,7 @@ function RateAlert($userId)
         ];
 
         // Send email with subject, template, and data
-        SendEmail($userId, $subject, "rate_email", $data);
+        sendEmail($userId, $subject, "rate_email", $data);
     } catch (Throwable $e) {
         publishLog('Rate alert email failed: ' . $e->getMessage(), 'email_error');
     }

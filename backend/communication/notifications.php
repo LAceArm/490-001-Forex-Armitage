@@ -4,7 +4,7 @@ require_once __DIR__ . '/../clients/log_publisher.php';
 require_once __DIR__ . '/../trading/history.php';
 
 // Enable trade alerts
-function trade_alert($userId, $tradeEnabled)
+function saveTradeAlert($userId, $tradeEnabled)
 {
     global $conn;
 
@@ -28,7 +28,7 @@ function trade_alert($userId, $tradeEnabled)
 }
 
 // Enable rate alerts
-function rate_alert($userId, $rateEnabled)
+function saveRateAlert($userId, $rateEnabled)
 {
     global $conn;
 
