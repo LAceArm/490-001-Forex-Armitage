@@ -94,13 +94,13 @@ function requestProcessor($request)
 
             /* Communications */
             case "rate_alert":
-                return rate_alert(
+                return saveRateAlert(
                     $userId, 
                     $request["rate_enabled"],
                 );
   
             case "trade_alert":
-                return trade_alert(
+                return saveTradeAlert(
                     $userId,
                     $request["trade_enabled"],
                 );

@@ -34,8 +34,8 @@ function getWatchlists($userId)
         }
 
         $currencyId = (int)$row["currency_id"];
-        $latest = getLatestRates($currencyId);
-        $previous = getPreviousRates($currencyId, 1);
+        $latest = getLatestRate($currencyId);
+        $previous = getPreviousRate($currencyId, 1);
         $latestRate = $latest["rate"];
         $previousRate = $previous["rate"];
 

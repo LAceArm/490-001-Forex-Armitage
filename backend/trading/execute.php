@@ -59,7 +59,7 @@ function executeTrade($userId, $fromCode, $toCode, $fromAmount)
         return ["success" => false, "error" => "Trade failed"];
     }
 
-    TradeAlert($userId, $fromCode, $toCode, $fromAmount, $toAmount, $tradeRate, $holdingsBefore);
+    sendTradeAlert($userId, $fromCode, $toCode, $fromAmount, $toAmount, $tradeRate, $holdingsBefore);
 
     return [
         "success"     => true,

@@ -42,7 +42,7 @@ function getRates()
 }
 
 // Latest rate per currency id (units per 1 USD)
-function getLatestRates($currencyId)
+function getLatestRate($currencyId)
 {
     global $conn;
 
@@ -63,7 +63,7 @@ function getLatestRates($currencyId)
 }
 
 // Rate (units per 1 USD) for one currency from $daysBack days ago
-function getPreviousRates($currencyId, $daysBack)
+function getPreviousRate($currencyId, $daysBack)
 {
     global $conn;
 

@@ -35,8 +35,8 @@ function sendRateAlert($userId)
             $currencyId = $currency["currency_id"];
 
             $today      = $currency["units_per_usd"];
-            $yesterday  = getPreviousRates($currencyId, 1);
-            $week       = getPreviousRates($currencyId, 7);
+            $yesterday  = getPreviousRate($currencyId, 1);
+            $week       = getPreviousRate($currencyId, 7);
             
             $yesterdayRate = $yesterday["success"] ? $yesterday["rate"] : null;
             $weekRate      = $week["success"] ? $week["rate"] : null;
