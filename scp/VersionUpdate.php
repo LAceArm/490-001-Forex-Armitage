@@ -6,7 +6,6 @@
 	 * will then be updated manually. */
 	require_once __DIR__."/../lib/rabbitMQLib.inc";
 
-	$filepath="/home/laa55-scp-server/Deploys/";
 	$datestr=date("Y/m/d H:i:s").": ";
 
 	/* Updates the update field in the Versions json file. Does NOT send new version
@@ -16,38 +15,29 @@
 		global $datestr;
 
 		/*Change... does something idk*/
-		$data=json_decode(file_get_contents("/home/laa55-scp-server/Deploys/Versions.json"),true);		
+		$data=read();
 
-                //$data=json_decode($filedb,true);
 
 		$data[$system]["Update Version File"]=$versionName;
 
-		$new=json_encode($data);
-
-		file_put_contents("/home/laa55-scp-server/Deploys/Versions.json",$new);
+		write($data);
 	}
 	
 	//Updates the JSON file. Does NOT send an update file
 	function UpdateCurrentVersion($system){ 
-		$data=json_decode(file_get_contents("/home/laa55-scp-server/Deploys/Versions.json"),true);
+		$data=read();
 
 		$current=$data[$system]["Current Version File"];
 		$data[$system]["Current Version File"]=$data[$system]["Update Version File"];
 		$data[$system]["Previous Version File"]=$current;
 		
-		$new=json_encode($data);
-
-		$flag=file_put_contents("/home/laa55-scp-server/Deploys/Versions.json",$new);
-		
-		if(!$flag){ 
-			return $flag;
-		}
+		write($data);
 		return true;
 	}
 
 	function GetNewUpdate($system){ 
 		global $datestr;
-		$data=json_decode(file_get_contents("/home/laa55-scp-server/Deploys/Versions.json"),true);
+		$data=read();
 
 		$update=$data[$system]["Update Version File"];
 
@@ -59,39 +49,20 @@
 
 	/*Will overwrite previous version */
 	function RevertPrevious($system){ 
-		$data=json_decode(file_get_contents("/home/laa55-scp-server/Deploys/Versions.json"),true);
+		$data=read();
 
 		$data[$system]["Current Version File"]=$data[$system]["Previous Version File"];
 
-		$new=json_encode($data);
-
-		$flag=file_put_contents("/home/laa55-scp-server/Deploys/Versions.json",$new);
-/*
-		if(!$flag){ 
-			return false;
-		}
-		return true;*/
+		write($data);
 	}
 
 	function GetPreviousVersion($system){ 
 		global $filedb;
 		global $datestr;
 		global $filepath;
-		$data=json_decode(file_get_contents("/home/laa55-scp-server/Deploys/Versions.json"),true);
-
+		$data=read();
 		$prev=$data[$system]["Previous Version File"];
-
-		//exec("scp /home/laa55-scp-server/Deploys/$system/$previous $username@$ip:$directory",$output,$flag);
-
-	//	$flag=RevertPrevious($system);
-
 		$file="/home/laa55-scp-server/Deploys/$system/$prev";
-/*
-		if(!$flag){ 
-			$msg=$datestr."COULD NOT UPDATE JSON";
-			error_log($msg,3,"/home/laa55-scp-server/WebsiteLogs/SCP.log");
-			return array("success"=>false,"Message"=>"Could Not update JSON File. Please update it manually");
-		}*/
 		return array("success"=>true,"Message"=>"Sucessfully reverted","File Path"=>$file);
 	}
 
@@ -109,10 +80,11 @@
 		$json=json_encode($content);
 
 		exec("touch /home/laa55-scp-server/Deploys/temp.json",$output,$code);
+		exec("rm /home/laa55-scp-server/Deploys/Versions.json",$output,$code);
 
 		file_put_contents("/home/laa55-scp-server/Deploys/temp.json",$json);
 
-		rename("/home/laa55-scp-server/Deploys/temp.json","/home/laa55-scp-server/Deploys/Version.json");
+		rename("/home/laa55-scp-server/Deploys/temp.json","/home/laa55-scp-server/Deploys/Versions.json");
 	}
 
 ?>
