@@ -16,7 +16,7 @@ function requestProcessor($request)
         }
 
         // These work without logging in; every other type needs a valid session
-        $openTypes = ["login", "register", "validate_session", "logout", "get_rates"];
+        $openTypes = ["login", "register", "validate_session", "logout", "get_rates", "generate_mfa", "verify_mfa"];
         
         if (!in_array($request["type"], $openTypes)) {
             $session = validateSession($request["session_key"] ?? "");
@@ -34,10 +34,10 @@ function requestProcessor($request)
                 return loginUser($request["username"], $request["password"]);
 
             case "generate_mfa":
-                return generataMFA($request["user_id"]);
+                return generateMFA($request["user_id"]);
 
             case "verify_mfa":
-                return sendMFA($request["user_id"], $request["otp"]);
+                return verifyMFA($request["user_id"], $request["otp"]);
 
             case "register":
                 return registerUser($request["username"], $request["email"], $request["password"]);
