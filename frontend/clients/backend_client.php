@@ -7,8 +7,8 @@ function sendToBackend(array $payload): array
 
         chdir(__DIR__ . '/../config'); // The ini file is in config
 
-        require_once __DIR__ . '/../lib/get_host_info.inc';
-        require_once __DIR__ . '/../lib/rabbitMQLib.inc';
+        require_once __DIR__ . '/../../lib/get_host_info.inc';
+        require_once __DIR__ . '/../../lib/rabbitMQLib.inc';
 
         $reply = null; // Default reply
 
