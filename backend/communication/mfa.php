@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../authentication/session.php';
 require_once __DIR__ . '/../clients/log_publisher.php';
 require_once __DIR__ . '/../processors/mail_processor.php';
 
@@ -45,7 +46,15 @@ function verifyMFA($userId, $otp) {
     }
 
     if ($row['otp'] == $otp) {
-        return ["success" => true, "message" => "OTP code matches"];
+        $stmt = $conn->prepare("DELETE FROM mfa WHERE user_id = ?");
+        $stmt->bind_param("i", $userId);
+        $stmt->execute();
+
+        return [
+            "success" => true,
+            "user_id" => $userId,
+            "session_key" => createSession($userId)
+        ];
     } else {
         return ["success" => false, "message" => "OTP code does not match"];
     }
