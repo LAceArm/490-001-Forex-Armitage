@@ -14,17 +14,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		'password' => $_POST['password'] ?? '',
 	]);
 
-	// Login succeeded; remembers user and redirect to home.php
-	if (!empty($r['success'])) {
-		$_SESSION['user_id']  = $r['user_id'];
-		$_SESSION['username'] = $r['username'];
-		$_SESSION['session_key'] = $r['session_key'];
-		header('Location: home.php');
-		exit;
-	}
+	 // Password is correct; redirect to verification page
+    if (!empty($r['success']) && !empty($r['user_id'])) {
 
-	// Login failed; error message loaded
-	$error = 'Invalid username or password';
+        session_regenerate_id(true);
+
+        unset($_SESSION['user_id']);
+        unset($_SESSION['username']);
+        unset($_SESSION['session_key']);
+        unset($_SESSION['otp_sent']);
+
+        $_SESSION['user_id'] = $r['user_id'];
+
+        header('Location: mfa.php');
+        exit;
+    }
+
+    // Login failed; error message loaded
+    $error = 'Invalid username or password';
 }
 ?>
 
