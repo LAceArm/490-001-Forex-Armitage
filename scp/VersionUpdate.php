@@ -102,17 +102,17 @@
 
 		$jason=json_decode($json,true);
 
-		exec("rm /home/laa55-scp-server/Deploys/Versions.json",$output,$code);
-
 		return $jason;
 	}
 
 	function write($content){ 
 		$json=json_encode($content);
 
-		exec("touch /home/laa55-scp-server/Deploys/Versions.json",$output,$code);
+		exec("touch /home/laa55-scp-server/Deploys/temp.json",$output,$code);
 
-		file_put_contents("/home/laa55-scp-server/Deploys/Versions.json",$json);
+		file_put_contents("/home/laa55-scp-server/Deploys/temp.json",$json);
+
+		rename("/home/laa55-scp-server/Deploys/temp.json","/home/laa55-scp-server/Deploys/Version.json");
 	}
 
 ?>
