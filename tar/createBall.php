@@ -28,7 +28,7 @@ exec("cp -r $folder ./",$output,$code);
 
 //executes the command made above, assigns the output of the command, and assigns the status/result
 
-$doThis = "tar -czf $tarName $name"
+$doThis = "tar -czf $tarName $name";
 
 //Delete all temporarily copied files
 
@@ -36,5 +36,5 @@ exec($doThis,$output,$code);
 
 exec("rm -r $name",$output,$code);
 
-echo "\nAfter tar status $result\n";
+echo "\nAfter tar status $code\n";
 ?>
