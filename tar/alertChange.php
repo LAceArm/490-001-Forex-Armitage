@@ -35,7 +35,7 @@ switch ($system){
         exit;
 }
 
-$request = array("System Name" => $name, "Action" => $thisAction);
+$request = array("System Name" => $name, "action" => $thisAction);
 
 $client = new rabbitMQClient("SCPFoundation.ini","Foundation");
 $client -> publish($request);
