@@ -1,9 +1,11 @@
 <?php
+require_once __DIR__ . '/../clients/log_publisher.php';
+
 function loginUser($username, $password)
 {
 	global $conn;
 
-	error_log(date("Y/m/d H:i:s").": LOGIN ATTEMPT FROM $username".PHP_EOL, 3, "/home/jdk39/WebsiteLogs/Login.log");
+	publishLog("Login attempt from " . $username, "login_attempt");
 
 	// Search user by username
 	$stmt = $conn->prepare(
@@ -18,22 +20,21 @@ function loginUser($username, $password)
 	$user = $stmt->get_result()->fetch_assoc();
 
 	if (!$user) {
-		error_log(date("Y/m/d H:i:s").": LOGIN ATTEMPT WAS UNSUCCESSFUL; USERNAME NOT FOUND".PHP_EOL, 3, "/home/jdk39/WebsiteLogs/Login.log");
+		publishLog("Login attempt from user " . $username . "unsuccessful", "user_not_found");
 		return ["success" => false];
 	}
 	
 	// Compares typed password to stored hash
 	if (!password_verify($password, $user["password_hash"])) {
-		error_log(date("Y/m/d H:i:s").": LOGIN ATTEMPT WAS UNSUCCESSFUL; PASSWORD MISMATCH".PHP_EOL, 3, "/home/jdk39/WebsiteLogs/Login.log");
+		publishLog("Login attempt from user " . $username . "unsuccessful", "password_mismatch");
 		return ["success" => false];
 	}
 
-	error_log(date("Y/m/d H:i:s").": LOGIN ATTEMPT WAS SUCCESSFUL".PHP_EOL, 3, "/home/jdk39/WebsiteLogs/Login.log");
+	publishLog("Login attempt from user " . $username . "successful", "login");
 
-	// Passes, createSession makes session key and saves it in database's session table
 	return [
 		"success" => true,
 		"user_id" => $user["user_id"],	
-		"username" => $user["username"],
+		"username" => $user["username"]
 	];
 }
