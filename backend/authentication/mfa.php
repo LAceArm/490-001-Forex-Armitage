@@ -14,18 +14,13 @@ function generateMFA($userId) {
         ON DUPLICATE KEY UPDATE otp = VALUES(otp), exp = VALUES(exp)"
     );
     $stmt->bind_param("is", $userId, $otp);
-    $saved = $stmt->execute();
-
-    if (!$saved) {
-        publishLog("Failed to generate OTP", "mfa_error");
-        return ["success" => false, "message" => "Failed to generate OTP"];
-    }
+    $stmt->execute();
 
     $subject = "Your OTP code";
     $data = ["otp" => $otp];
 
     sendEmail($userId, $subject, "mfa_email", $data);
-    return ["success" => true, "message" => "OTP generated succesfully"];
+    return ["success" => true];
 }
 
 function verifyMFA($userId, $otp) {
@@ -40,22 +35,13 @@ function verifyMFA($userId, $otp) {
     $stmt->execute();
     $row = $stmt->get_result()->fetch_assoc();
 
-    if (!$row) {
-        publishLog("OTP code does not exist", "mfa_error");
-        return ["success" => false, "message" => "OTP code does not exist"];
-    }
-
     if ($row['otp'] == $otp) {
         $stmt = $conn->prepare("DELETE FROM mfa WHERE user_id = ?");
         $stmt->bind_param("i", $userId);
         $stmt->execute();
 
-        return [
-            "success" => true,
-            "user_id" => $userId,
-            "session_key" => createSession($userId)
-        ];
-    } else {
-        return ["success" => false, "message" => "OTP code does not match"];
+        return ["success" => true, "session_key" => createSession($userId)];
     }
+
+    return ["success" => false];
 }

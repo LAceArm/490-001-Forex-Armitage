@@ -17,7 +17,7 @@ function sendRateAlert($userId)
         $alert = $stmt->get_result()->fetch_assoc();
 
         // Checks if $alert value is true (1) or false (0)
-        if (!$alert || $alert['rate_enabled'] != 1) {
+        if ($alert['rate_enabled'] != 1) {
             return;
         }
 
@@ -31,8 +31,7 @@ function sendRateAlert($userId)
                 continue;
             }
 
-            $currency   = getCurrencyIdAndRate($code);
-            $currencyId = $currency["currency_id"];
+            $currencyId = getCurrencyIdAndRate($code)["currency_id"];
 
             $today      = getLatestRate($currencyId);
             $yesterday  = getPreviousRate($currencyId, 1);

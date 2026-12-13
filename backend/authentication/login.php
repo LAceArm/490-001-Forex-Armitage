@@ -5,36 +5,28 @@ function loginUser($username, $password)
 {
 	global $conn;
 
-	publishLog("Login attempt from " . $username, "login_attempt");
+	publishLog("Login attempt from user " . $username, "login_attempt");
 
-	// Search user by username
 	$stmt = $conn->prepare(
-		"SELECT user_id, username, password_hash
+		"SELECT user_id, password_hash
 		FROM users
 		WHERE username = ?"
 	);
 	$stmt->bind_param("s", $username);
 	$stmt->execute();
-
-	// User's row (or nothing, if username doesn't exist)
 	$user = $stmt->get_result()->fetch_assoc();
 
 	if (!$user) {
-		publishLog("Login attempt from user " . $username . "unsuccessful", "user_not_found");
+		publishLog("Login attempt from user " . $username . " unsuccessful", "user_not_found");
 		return ["success" => false];
 	}
 	
-	// Compares typed password to stored hash
 	if (!password_verify($password, $user["password_hash"])) {
-		publishLog("Login attempt from user " . $username . "unsuccessful", "password_mismatch");
+		publishLog("Login attempt from user " . $username . " unsuccessful", "password_mismatch");
 		return ["success" => false];
 	}
 
-	publishLog("Login attempt from user " . $username . "successful", "login");
+	publishLog("Login attempt from user " . $username . " successful", "login_attempt");
 
-	return [
-		"success" => true,
-		"user_id" => $user["user_id"],	
-		"username" => $user["username"]
-	];
+	return ["success" => true, "user_id" => $user["user_id"]];
 }
