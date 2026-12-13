@@ -2,7 +2,6 @@
 require_once __DIR__ . '/mail_processor.php';
 require_once __DIR__ . '/../clients/log_publisher.php';
 require_once __DIR__ . '/../authentication/authentication.php';
-require_once __DIR__ . '/../communication/mfa.php';
 require_once __DIR__ . '/../communication/notifications.php';
 require_once __DIR__ . '/../trading/trading.php';
 require_once __DIR__ . '/../rates/rates.php';

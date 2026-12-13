@@ -35,6 +35,5 @@ function loginUser($username, $password)
 		"success" => true,
 		"user_id" => $user["user_id"],	
 		"username" => $user["username"],
-		"session_key" => createSession($user["user_id"])
 	];
 }
