@@ -33,20 +33,17 @@ function sendRateAlert($userId)
 
             $currencyId = getCurrencyIdAndRate($code)["currency_id"];
 
-            $today      = getLatestRate($currencyId);
-            $yesterday  = getPreviousRate($currencyId, 1);
-            $week       = getPreviousRate($currencyId, 7);
-            
-            $yesterdayRate = $yesterday["success"] ? $yesterday["rate"] : null;
-            $weekRate      = $week["success"] ? $week["rate"] : null;
+            $today         = getLatestRate($currencyId);
+            $yesterdayRate = getPreviousRate($currencyId, 1);
+            $weekRate      = getPreviousRate($currencyId, 7);
 
             $rates[] = [
                 "code"             => $code,
                 "today"            => 1 / $today,
-                "yesterday"        => $yesterdayRate ? 1 / $yesterdayRate : null,
-                "yesterday_change" => $yesterdayRate ? ($yesterdayRate / $today - 1) * 100 : null,
-                "week"             => $weekRate ? 1 / $weekRate : null,
-                "week_change"      => $weekRate ? ($weekRate / $today - 1) * 100 : null
+                "yesterday"        => 1 / $yesterdayRate,
+                "yesterday_change" => ($yesterdayRate / $today - 1) * 100,
+                "week"             => 1 / $weekRate,
+                "week_change"      => ($weekRate / $today - 1) * 100
             ];
         }
 
