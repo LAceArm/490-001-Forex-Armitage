@@ -57,9 +57,6 @@
 	}
 
 	function GetPreviousVersion($system){ 
-		global $filedb;
-		global $datestr;
-		global $filepath;
 		$data=read();
 		$prev=$data[$system]["Previous Version File"];
 		$file="/home/laa55-scp-server/Deploys/$system/$prev";
@@ -84,7 +81,7 @@
 
 		file_put_contents("/home/laa55-scp-server/Deploys/temp.json",$json);
 
-		rename("/home/laa55-scp-server/Deploys/temp.json","/home/laa55-scp-server/Deploys/Versions.json");
+		exec("mv /home/laa55-scp-server/Deploys/temp.json /home/laa55-scp-server/Deploys/Versions.json",$output,$code);
 	}
 
 ?>
