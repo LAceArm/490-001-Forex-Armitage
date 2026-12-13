@@ -3,12 +3,11 @@ function createSession($userId)
 {
 	global $conn;
 
-	$sessionKey = bin2hex(random_bytes(32)); // Create hash
+	$sessionKey = bin2hex(random_bytes(32));
 
-	// Create session; establish with $sessionKey and $userId
 	$stmt = $conn->prepare(
-		"INSERT INTO sessions (session_key, user_id, expires_at)
-		VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 1 HOUR))"
+		"INSERT INTO sessions (session_key, user_id, exp)
+		VALUES (?, ?, NOW() + INTERVAL 1 HOUR)"
 	);
 	$stmt->bind_param("si", $sessionKey, $userId);
 	$stmt->execute();
@@ -20,38 +19,28 @@ function validateSession($sessionKey)
 {
 	global $conn;
 
-	// If key hasn't expired, locate associated user
 	$stmt = $conn->prepare(
 		"SELECT u.user_id, u.username
 		FROM sessions s
 		JOIN users u ON u.user_id = s.user_id
 		WHERE s.session_key = ?
-		AND s.expires_at > NOW()"
+		AND s.exp > NOW()"
 	);
 	$stmt->bind_param("s", $sessionKey);
 	$stmt->execute();
-
-	// Retrieve user_id and username associated with key
 	$row = $stmt->get_result()->fetch_assoc();
 
-	// If key is unassociated
 	if (!$row) {
 		return ["success" => false];
 	}
 
-	// Otherwise...
-	return [
-	"success" => true,
-	"user_id" => $row["user_id"],
-	"username" => $row["username"],
-	];
+	return ["success" => true] + $row;
 }
 
 function destroySession($sessionKey)
 {
 	global $conn;
 
-	// Delete sessions associated with key
 	$stmt = $conn->prepare(
 		"DELETE FROM sessions WHERE session_key = ?"
 	);
