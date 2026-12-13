@@ -34,7 +34,7 @@ function sendRateAlert($userId)
             $currency   = getCurrencyIdAndRate($code);
             $currencyId = $currency["currency_id"];
 
-            $today      = $currency["units_per_usd"];
+            $today      = getLatestRate($currencyId);
             $yesterday  = getPreviousRate($currencyId, 1);
             $week       = getPreviousRate($currencyId, 7);
             
