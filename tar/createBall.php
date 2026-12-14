@@ -26,15 +26,28 @@ $doThis = "tar -czf " . $tarName;
 
 exec("cp -r $folder ./",$output,$code);
 
-//executes the command made above, assigns the output of the command, and assigns the status/result
+/*laa55 12/13/26
+ * Adding more agency by adding back the ls command that was removed previously */
 
-$doThis = "tar -czf $tarName $name";
+exec("ls $name",$directory,$code);
 
-//Delete all temporarily copied files
+foreach($directory as $file){ 
+	exec("cp -r $name/$file ./",$output,$code);
+}
+exec("rm -r $name",$output,$code);
+
+foreach($directory as $file){ 
+	$doThis.=" ".$file;
+}
+
+//Executes command
 
 exec($doThis,$output,$code);
 
-exec("rm -r $name",$output,$code);
+//Cleanup
+foreach($directory as $file){ 
+	exec("rm -r $file",$output,$code);
+}
 
 echo "\nAfter tar status $code\n";
 ?>
