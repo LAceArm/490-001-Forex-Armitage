@@ -17,8 +17,9 @@ if(empty($output)){
 	exit;
 }
 
+$directory=readline("Enter the name of the directory where this will be deballed: ");
 
-$doThis = "tar -xvf " . $tarName  . " -C ~";
+$doThis = "tar -xvf " . $tarName  . " -C $directory";
 
 exec($doThis, $output, $result);
 echo "\nAfter tar status $result\n";
