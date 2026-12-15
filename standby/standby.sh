@@ -22,9 +22,6 @@ while true; do
 
         # Start listeners and timer
         systemctl start backend_listener email_listener log_listener update-rates.timer
-        
-        # Boolean states whether backend-prod is down; i.e., down = true
-        down=true
 
         ## Reconfigure .ini files on dmz-prod and frontend-prod, pointing to backend-standby while backend-prod is down
         # frontend-prod
@@ -35,6 +32,9 @@ while true; do
         ssh st992dmz@100.66.245.61 "sed -i 's/100.65.5.98/100.75.92.77/' \
         ~/490-001-Forex-Armitage/dmz/config/dmz_mq.ini \
         ~/490-001-Forex-Armitage/dmz/config/dmz_logging_mq.ini && sudo systemctl restart listener dmz-log-listener"
+
+        # Boolean states whether backend-prod is down; i.e., down = true
+        down=true
     fi
 
     ## FAILBACK: backend-prod is back up
