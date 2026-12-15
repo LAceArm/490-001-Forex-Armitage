@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../lib/rabbitMQLib.inc';
+require_once __DIR__ . '/../../lib/rabbitMQLib.inc';
 
 function publishLog($message, $type = 'info')
 {

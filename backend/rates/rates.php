@@ -42,7 +42,7 @@ function getRates()
 }
 
 // Latest rate per currency id (units per 1 USD)
-function getLatestRates($currencyId)
+function getLatestRate($currencyId)
 {
     global $conn;
 
@@ -53,17 +53,12 @@ function getLatestRates($currencyId)
     );
     $stmt->bind_param("i", $currencyId);
     $stmt->execute();
-    $row = $stmt->get_result()->fetch_assoc();
 
-    if (!$row) {
-        return ["success" => false, "message" => "No rate found"];
-    }
-
-    return ["success" => true, "rate" => (float)$row["units_per_usd"]];
+    return $stmt->get_result()->fetch_assoc()["units_per_usd"];
 }
 
 // Rate (units per 1 USD) for one currency from $daysBack days ago
-function getPreviousRates($currencyId, $daysBack)
+function getPreviousRate($currencyId, $daysBack)
 {
     global $conn;
 
@@ -76,11 +71,6 @@ function getPreviousRates($currencyId, $daysBack)
     );
     $stmt->bind_param("ii", $currencyId, $daysBack);
     $stmt->execute();
-    $row = $stmt->get_result()->fetch_assoc();
 
-    if (!$row) {
-        return ["success" => false, "message" => "No rate found"];
-    }
-
-    return ["success" => true, "rate" => (float)$row["units_per_usd"]];
+    return $stmt->get_result()->fetch_assoc()["units_per_usd"];
 }
